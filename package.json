@@ -1,0 +1,29 @@
+{
+  "name": "ai-battle-royale",
+  "version": "1.0.0",
+  "description": "Битва нейросетей 2.0 — desktop edition",
+  "main": "main.js",
+  "author": "",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.aibattle.neuralbattle",
+    "productName": "Битва нейросетей 2.0",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "game/**/*", "package.json"],
+    "win": { "target": ["nsis"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
